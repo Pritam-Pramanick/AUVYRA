@@ -3,53 +3,98 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Admin Demo Sign In — AUVYRA</title>
-    <meta name="description" content="Separate frontend demonstration login for AUVYRA Merchandising Admin." />
+    <title>Admin Portal &amp; Access Gate — AUVYRA</title>
+    <meta name="description" content="Admin Portal, storefront health brief, and role-separated sign-in gate for AUVYRA Merchandising Admin." />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="../css/style.css" />
     <link rel="stylesheet" href="../css/components.css" />
     <link rel="stylesheet" href="../css/auth.css" />
+    <link rel="stylesheet" href="../css/admin.css" />
     <link rel="stylesheet" href="../css/responsive.css" />
   </head>
   <body data-admin-page="login">
+    <header class="site-header">
+      <div class="container header-inner">
+        <div class="header-left">
+          <a href="../index.html" class="brand-wordmark">AUVYRA</a>
+        </div>
+        <div class="muted" style="font-size:0.8125rem;letter-spacing:0.06em;text-transform:uppercase;">
+          Admin Portal
+        </div>
+        <div class="header-actions">
+          <a href="../index.html" class="btn btn-subtle btn-sm">← Storefront</a>
+        </div>
+      </div>
+    </header>
+
     <main class="auth-shell">
       <div class="container">
-        <section class="auth-card">
-          <div class="auth-header">
-            <span class="eyebrow">Separate Admin Demonstration</span>
-            <h1>AUVYRA Admin Gate</h1>
-            <p class="muted" style="margin:0;">Standard customer accounts cannot access this workspace.</p>
-          </div>
-
-          <div id="admin-login-alert"></div>
-
-          <form id="admin-login-form" novalidate>
-            <div class="form-group">
-              <label for="admin-email" class="form-label">Demo Admin Email *</label>
-              <input id="admin-email" type="email" class="form-control" placeholder="studio-admin@auvyra.demo" required />
+        <!-- View 1: Sign-In Gate + Store Readiness Summary -->
+        <div class="admin-portal-grid" id="admin-portal-gate">
+          <section class="auth-card" style="max-width:none;margin:0;">
+            <div class="auth-header">
+              <span class="eyebrow">Separate Admin Demonstration</span>
+              <h1>AUVYRA Admin Gate</h1>
+              <p class="muted" style="margin:0;">Sign in to unlock the Admin Portal launchers and Operations Dashboard. Standard customer accounts cannot access this area.</p>
             </div>
 
-            <div class="form-group">
-              <label for="admin-passcode" class="form-label">Demo Passcode *</label>
-              <input id="admin-passcode" type="password" class="form-control" placeholder="Enter demo passcode" required />
+            <div id="admin-login-alert"></div>
+
+            <form id="admin-login-form" novalidate>
+              <div class="form-group">
+                <label for="admin-email" class="form-label">Demo Admin Email *</label>
+                <input id="admin-email" type="email" class="form-control" placeholder="studio-admin@auvyra.demo" required />
+              </div>
+
+              <div class="form-group">
+                <label for="admin-passcode" class="form-label">Demo Passcode *</label>
+                <div class="password-field-wrap">
+                  <input id="admin-passcode" type="password" class="form-control" placeholder="Enter demo passcode" required />
+                  <button type="button" id="admin-pass-toggle" class="password-toggle" aria-label="Show passcode">Show</button>
+                </div>
+              </div>
+
+              <div style="display:flex;flex-direction:column;gap:0.65rem;">
+                <button type="submit" class="btn btn-primary btn-block">Sign In to Admin Portal</button>
+                <button type="button" id="admin-fill-demo-btn" class="btn btn-subtle btn-sm btn-block">Auto-Fill Local Demo Credentials</button>
+              </div>
+            </form>
+
+            <div class="demo-notice">
+              Security Disclaimer: Frontend-only admin authorization in SessionStorage is strictly a UI demonstration and must never be used to protect real store inventory or customer data.
+            </div>
+          </section>
+
+          <aside class="admin-card" style="margin-bottom:0;display:flex;flex-direction:column;gap:1.25rem;">
+            <div>
+              <span class="eyebrow">Storefront Briefing</span>
+              <h2 style="font-size:1.75rem;margin-bottom:0.35rem;">Catalog &amp; Workspace Overview</h2>
+              <p class="muted" style="font-size:0.9rem;margin:0;">
+                This portal acts as your executive entry point before launching the full Store Management Dashboard.
+              </p>
             </div>
 
-            <div style="display:flex;flex-direction:column;gap:0.65rem;">
-              <button type="submit" class="btn btn-primary btn-block">Enter Admin Demo</button>
-              <button type="button" id="admin-fill-demo-btn" class="btn btn-subtle btn-sm btn-block">Auto-Fill Local Demo Credentials</button>
+            <div class="admin-portal-mini-stats" id="admin-gate-stats"></div>
+
+            <div style="border-top:1px solid var(--border-hairline);padding-top:1rem;display:flex;flex-direction:column;gap:0.65rem;">
+              <div class="eyebrow" style="margin:0;">Included Operations Tools</div>
+              <div class="muted" style="font-size:0.875rem;">
+                <strong style="color:var(--text-primary);">Catalog Merchandising:</strong> Create SKUs, update product descriptions, pricing, and MRP.
+              </div>
+              <div class="muted" style="font-size:0.875rem;">
+                <strong style="color:var(--text-primary);">Inventory Control:</strong> Track low-stock alerts, stock valuation, and bulk replenish units.
+              </div>
+              <div class="muted" style="font-size:0.875rem;">
+                <strong style="color:var(--text-primary);">Fulfillment &amp; Inquiries:</strong> Process demo orders, view customer spend, and read contact inquiries.
+              </div>
             </div>
-          </form>
+          </aside>
+        </div>
 
-          <div class="demo-notice">
-            Security Disclaimer: Frontend-only admin authorization in SessionStorage is strictly a UI demonstration and must never be used to protect real store inventory or customer data.
-          </div>
-
-          <p style="text-align:center;margin:1.25rem 0 0;font-size:0.875rem;">
-            <a href="../index.html" style="text-decoration:underline;">← Return to AUVYRA Storefront</a>
-          </p>
-        </section>
+        <!-- View 2: Authenticated Admin Portal & Quick-Launch Hub -->
+        <div id="admin-portal-hub" style="display:none;"></div>
       </div>
     </main>
     <script type="module" src="../js/pages/admin.js"></script>

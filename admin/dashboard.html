@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin Dashboard Demo — AUVYRA</title>
+    <meta name="description" content="Manage AUVYRA demo catalog products, inventory, categories, orders, and customer records." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../css/style.css" />
+    <link rel="stylesheet" href="../css/components.css" />
+    <link rel="stylesheet" href="../css/auth.css" />
+    <link rel="stylesheet" href="../css/admin.css" />
+    <link rel="stylesheet" href="../css/responsive.css" />
+  </head>
+  <body data-admin-page="dashboard">
+    <div class="admin-shell">
+      <aside class="admin-sidebar">
+        <div>
+          <a href="../index.html" class="admin-brand">AUVYRA</a>
+          <div class="admin-sub">Merchandising Demo</div>
+        </div>
+
+        <nav class="admin-nav" aria-label="Admin navigation">
+          <button type="button" class="admin-nav-btn is-active" data-tab="overview">Dashboard</button>
+          <button type="button" class="admin-nav-btn" data-tab="products">Products</button>
+          <button type="button" class="admin-nav-btn" data-tab="categories">Categories</button>
+          <button type="button" class="admin-nav-btn" data-tab="orders">Orders</button>
+          <button type="button" class="admin-nav-btn" data-tab="customers">Customers</button>
+          <button type="button" class="admin-nav-btn" data-tab="inventory">Inventory</button>
+        </nav>
+
+        <div style="margin-top:auto;display:flex;flex-direction:column;gap:0.5rem;">
+          <a href="../index.html" class="admin-nav-btn" style="text-decoration:underline;">View Storefront</a>
+          <button type="button" id="admin-logout-btn" class="admin-nav-btn">Sign Out Admin</button>
+        </div>
+      </aside>
+
+      <main class="admin-main">
+        <div class="admin-topbar">
+          <div>
+            <span class="eyebrow">Browser LocalStorage Demo</span>
+            <h1 style="font-size:2rem;">Store Management</h1>
+          </div>
+          <div class="muted" id="admin-user-label" style="font-size:0.875rem;"></div>
+        </div>
+
+        <div class="alert alert-info">
+          Frontend Demonstration Notice: Changes made here persist in your browser LocalStorage only and do not represent production authentication or server-side authorization.
+        </div>
+
+        <div id="admin-view-mount"></div>
+      </main>
+    </div>
+
+    <!-- Add / Edit Product Modal -->
+    <div class="modal-overlay" id="admin-product-modal" role="dialog" aria-modal="true" aria-labelledby="admin-modal-title">
+      <div class="modal-dialog">
+        <div class="modal-header">
+          <h2 id="admin-modal-title" style="font-size:1.5rem;">Add New Product</h2>
+          <button type="button" id="admin-modal-close" class="btn btn-subtle btn-sm">Close</button>
+        </div>
+
+        <form id="admin-product-form">
+          <div class="form-group">
+            <label for="adm-prod-name" class="form-label">Product Name *</label>
+            <input id="adm-prod-name" type="text" class="form-control" required />
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="adm-prod-brand" class="form-label">Brand *</label>
+              <select id="adm-prod-brand" class="form-control">
+                <option value="Aura Cosmetics">Aura Cosmetics</option>
+                <option value="Botanica Labs">Botanica Labs</option>
+                <option value="Aurora Apothecary">Aurora Apothecary</option>
+                <option value="Maison Aurae">Maison Aurae</option>
+                <option value="Verve Botanics">Verve Botanics</option>
+                <option value="Solstice Atelier">Solstice Atelier</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="adm-prod-cat" class="form-label">Category *</label>
+              <select id="adm-prod-cat" class="form-control">
+                <option value="Makeup">Makeup</option>
+                <option value="Skincare">Skincare</option>
+                <option value="Haircare">Haircare</option>
+                <option value="Fragrance">Fragrance</option>
+                <option value="Bath & Body">Bath & Body</option>
+                <option value="Beauty Tools">Beauty Tools</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="adm-prod-sub" class="form-label">Subcategory *</label>
+              <input id="adm-prod-sub" type="text" class="form-control" required />
+            </div>
+            <div class="form-group">
+              <label for="adm-prod-stock" class="form-label">Stock Quantity *</label>
+              <input id="adm-prod-stock" type="number" min="0" class="form-control" required />
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="adm-prod-price" class="form-label">Selling Price (₹) *</label>
+              <input id="adm-prod-price" type="number" min="1" class="form-control" required />
+            </div>
+            <div class="form-group">
+              <label for="adm-prod-orig" class="form-label">Original MRP (Optional)</label>
+              <input id="adm-prod-orig" type="number" min="0" class="form-control" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="adm-prod-desc" class="form-label">Description *</label>
+            <textarea id="adm-prod-desc" class="form-control" required></textarea>
+          </div>
+          <div style="display:flex;gap:0.75rem;justify-content:flex-end;">
+            <button type="button" id="admin-modal-cancel" class="btn btn-subtle">Cancel</button>
+            <button type="submit" class="btn btn-primary">Save Product</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <script type="module" src="../js/pages/admin.js"></script>
+    <script>if(window.location.protocol==="file:"){var s=document.createElement("script");s.src="../js/offline/admin.js";s.async=false;document.body.appendChild(s);}</script>
+  </body>
+</html>

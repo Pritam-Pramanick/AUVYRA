@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>My Addresses — AUVYRA</title>
+    <meta name="description" content="Manage your saved AUVYRA delivery addresses." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="./css/style.css" />
+    <link rel="stylesheet" href="./css/components.css" />
+    <link rel="stylesheet" href="./css/auth.css" />
+    <link rel="stylesheet" href="./css/responsive.css" />
+  </head>
+  <body data-page="addresses">
+    <div id="site-header-mount">
+      <header class="site-header">
+        <div class="container header-inner">
+          <div class="header-left">
+            <a href="./index.html" class="brand-wordmark">AUVYRA</a>
+          </div>
+          <nav class="desktop-nav" aria-label="Primary navigation">
+            <a href="./index.html" class="nav-link">Home</a>
+            <a href="./products.html" class="nav-link">Shop</a>
+            <a href="./categories.html" class="nav-link">Categories</a>
+            <a href="./brands.html" class="nav-link">Brands</a>
+            <a href="./offers.html" class="nav-link">Offers</a>
+          </nav>
+          <div class="header-actions">
+            <a href="./search.html" class="icon-action">Search</a>
+            <a href="./login.html" class="icon-action">Account</a>
+            <a href="./wishlist.html" class="icon-action">Wishlist</a>
+            <a href="./cart.html" class="icon-action">Bag</a>
+          </div>
+        </div>
+      </header>
+    </div>
+
+    <main class="container">
+      <div class="account-layout">
+        <aside class="account-sidebar" aria-label="Account navigation">
+          <div class="account-user-head">
+            <span class="eyebrow">Customer Account</span>
+            <strong id="account-sidebar-name">Loading...</strong>
+            <div id="account-sidebar-email" class="muted" style="font-size:0.8125rem;word-break:break-word;"></div>
+          </div>
+          <nav class="account-nav">
+            <a href="./account.html">Overview</a>
+            <a href="./edit-profile.html">Edit Profile</a>
+            <a href="./addresses.html" class="is-active">My Addresses</a>
+            <a href="./orders.html">My Orders</a>
+            <a href="./wishlist.html">Wishlist</a>
+            <a href="./cart.html">Shopping Bag</a>
+            <button type="button" id="account-logout-btn">Sign Out</button>
+          </nav>
+        </aside>
+
+        <section class="account-panel">
+          <span class="eyebrow">Delivery Book</span>
+          <h1 style="margin-bottom:1.25rem;">My Addresses</h1>
+
+          <div id="addresses-list-mount" style="margin-bottom:2rem;"></div>
+
+          <div style="border-top:1px solid var(--border-hairline);padding-top:1.75rem;">
+            <h2 id="address-form-title" style="margin-bottom:1rem;">Add New Delivery Address</h2>
+            <div id="address-alert"></div>
+            <form id="address-form" novalidate>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="addr-name" class="form-label">Full Name *</label>
+                  <input id="addr-name" type="text" class="form-control" required />
+                  <span class="field-error"></span>
+                </div>
+                <div class="form-group">
+                  <label for="addr-mobile" class="form-label">Mobile Number *</label>
+                  <input id="addr-mobile" type="tel" class="form-control" required />
+                  <span class="field-error"></span>
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="addr-house" class="form-label">House / Flat Number *</label>
+                  <input id="addr-house" type="text" class="form-control" required />
+                  <span class="field-error"></span>
+                </div>
+                <div class="form-group">
+                  <label for="addr-street" class="form-label">Street *</label>
+                  <input id="addr-street" type="text" class="form-control" required />
+                  <span class="field-error"></span>
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="addr-area" class="form-label">Area / Locality *</label>
+                  <input id="addr-area" type="text" class="form-control" required />
+                  <span class="field-error"></span>
+                </div>
+                <div class="form-group">
+                  <label for="addr-city" class="form-label">City *</label>
+                  <input id="addr-city" type="text" class="form-control" required />
+                  <span class="field-error"></span>
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="addr-state" class="form-label">State *</label>
+                  <input id="addr-state" type="text" class="form-control" required />
+                  <span class="field-error"></span>
+                </div>
+                <div class="form-group">
+                  <label for="addr-pin" class="form-label">PIN Code *</label>
+                  <input id="addr-pin" type="text" maxlength="6" class="form-control" required />
+                  <span class="field-error"></span>
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="addr-type" class="form-label">Address Type</label>
+                  <select id="addr-type" class="form-control">
+                    <option value="Home">Home</option>
+                    <option value="Work">Work</option>
+                  </select>
+                </div>
+                <div class="form-group" style="justify-content:center;">
+                  <label class="checkbox-row" style="margin-top:1.25rem;">
+                    <input type="checkbox" id="addr-default" />
+                    <span>Set as default address</span>
+                  </label>
+                </div>
+              </div>
+              <div style="display:flex;gap:0.75rem;flex-wrap:wrap;">
+                <button type="submit" class="btn btn-primary">Save Address</button>
+                <button type="button" id="address-cancel-btn" class="btn btn-subtle" style="display:none;">Cancel Edit</button>
+              </div>
+            </form>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <div id="site-footer-mount">
+      <footer class="site-footer">
+        <div class="container">
+          <div class="footer-grid">
+            <div>
+              <a href="./index.html" class="footer-brand">AUVYRA</a>
+              <p class="muted" style="font-size:0.875rem;">Curated skincare, quiet-luxury cosmetics, botanical haircare, and fine fragrance.</p>
+            </div>
+            <div>
+              <h2 class="footer-col-title">Shop</h2>
+              <ul class="footer-links">
+                <li><a href="./products.html">Products</a></li>
+                <li><a href="./categories.html">Categories</a></li>
+                <li><a href="./brands.html">Brands</a></li>
+                <li><a href="./offers.html">Offers</a></li>
+                <li><a href="./search.html">Search</a></li>
+              </ul>
+            </div>
+            <div>
+              <h2 class="footer-col-title">Customer Care</h2>
+              <ul class="footer-links">
+                <li><a href="./account.html">My Account</a></li>
+                <li><a href="./orders.html">My Orders</a></li>
+                <li><a href="./wishlist.html">Wishlist</a></li>
+                <li><a href="./cart.html">Shopping Bag</a></li>
+                <li><a href="./admin/index.html">Admin Demo</a></li>
+              </ul>
+            </div>
+            <div>
+              <h2 class="footer-col-title">House & Policies</h2>
+              <ul class="footer-links">
+                <li><a href="./about.html">About Us</a></li>
+                <li><a href="./contact.html">Contact Us</a></li>
+                <li><a href="./privacy-policy.html">Privacy Policy</a></li>
+                <li><a href="./terms.html">Terms and Conditions</a></li>
+                <li><a href="./return-policy.html">Return Policy</a></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </footer>
+    </div>
+    <script type="module" src="./js/pages/addresses.js"></script>
+    <script>if(window.location.protocol==="file:"){var s=document.createElement("script");s.src="./js/offline/addresses.js";s.async=false;document.body.appendChild(s);}</script>
+  </body>
+</html>

@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Privacy Policy — AUVYRA</title>
+    <meta name="description" content="AUVYRA Privacy Policy explaining browser-only demo storage." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="./css/style.css" />
+    <link rel="stylesheet" href="./css/components.css" />
+    <link rel="stylesheet" href="./css/responsive.css" />
+  </head>
+  <body data-page="privacy">
+    <div id="site-header-mount">
+      <header class="site-header">
+        <div class="container header-inner">
+          <div class="header-left">
+            <a href="./index.html" class="brand-wordmark">AUVYRA</a>
+          </div>
+          <nav class="desktop-nav" aria-label="Primary navigation">
+            <a href="./index.html" class="nav-link">Home</a>
+            <a href="./products.html" class="nav-link">Shop</a>
+            <a href="./categories.html" class="nav-link">Categories</a>
+            <a href="./brands.html" class="nav-link">Brands</a>
+            <a href="./offers.html" class="nav-link">Offers</a>
+          </nav>
+          <div class="header-actions">
+            <a href="./search.html" class="icon-action">Search</a>
+            <a href="./login.html" class="icon-action">Account</a>
+            <a href="./wishlist.html" class="icon-action">Wishlist</a>
+            <a href="./cart.html" class="icon-action">Bag</a>
+          </div>
+        </div>
+      </header>
+    </div>
+
+    <main>
+      <section class="page-header">
+        <div class="container">
+          <nav class="breadcrumbs" aria-label="Breadcrumb">
+            <a href="./index.html">Home</a>
+            <span aria-hidden="true">/</span>
+            <span>Privacy Policy</span>
+          </nav>
+          <h1>Privacy Policy</h1>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container" style="max-width:760px;">
+          <h2 style="margin-bottom:0.75rem;">1. Browser-Only Demonstration Architecture</h2>
+          <p class="muted">AUVYRA runs entirely inside your web browser using LocalStorage and SessionStorage. No personal data, addresses, images, or demo orders are transmitted to an external server or database.</p>
+
+          <h2 style="margin:2rem 0 0.75rem;">2. Demo Credentials & Storage Isolation</h2>
+          <p class="muted">Demo passwords are hashed locally via the Web Crypto API before being stored in your browser. Each registered demo customer profile is keyed by a unique customer ID so carts, wishlists, addresses, and orders remain separated between accounts.</p>
+
+          <h2 style="margin:2rem 0 0.75rem;">3. Uploaded Images in Studio Demos</h2>
+          <p class="muted">Photos selected in the Visual Search Demo and Virtual Beauty Studio are read locally via the browser FileReader API and drawn exclusively on local HTML5 Canvas elements.</p>
+
+          <div style="margin-top:2rem;">
+            <a href="./products.html" class="btn btn-primary">Return to Storefront</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <div id="site-footer-mount">
+      <footer class="site-footer">
+        <div class="container">
+          <div class="footer-grid">
+            <div>
+              <a href="./index.html" class="footer-brand">AUVYRA</a>
+              <p class="muted" style="font-size:0.875rem;">Curated skincare, quiet-luxury cosmetics, botanical haircare, and fine fragrance.</p>
+            </div>
+            <div>
+              <h2 class="footer-col-title">Shop</h2>
+              <ul class="footer-links">
+                <li><a href="./products.html">Products</a></li>
+                <li><a href="./categories.html">Categories</a></li>
+                <li><a href="./brands.html">Brands</a></li>
+                <li><a href="./offers.html">Offers</a></li>
+                <li><a href="./search.html">Search</a></li>
+              </ul>
+            </div>
+            <div>
+              <h2 class="footer-col-title">Customer Care</h2>
+              <ul class="footer-links">
+                <li><a href="./account.html">My Account</a></li>
+                <li><a href="./orders.html">My Orders</a></li>
+                <li><a href="./wishlist.html">Wishlist</a></li>
+                <li><a href="./cart.html">Shopping Bag</a></li>
+                <li><a href="./admin/index.html">Admin Demo</a></li>
+              </ul>
+            </div>
+            <div>
+              <h2 class="footer-col-title">House & Policies</h2>
+              <ul class="footer-links">
+                <li><a href="./about.html">About Us</a></li>
+                <li><a href="./contact.html">Contact Us</a></li>
+                <li><a href="./privacy-policy.html">Privacy Policy</a></li>
+                <li><a href="./terms.html">Terms and Conditions</a></li>
+                <li><a href="./return-policy.html">Return Policy</a></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </footer>
+    </div>
+    <script type="module" src="./js/pages/static-page.js"></script>
+    <script>if(window.location.protocol==="file:"){var s=document.createElement("script");s.src="./js/offline/static-page.js";s.async=false;document.body.appendChild(s);}</script>
+  </body>
+</html>

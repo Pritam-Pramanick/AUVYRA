@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Visual Search Demo — AUVYRA</title>
+    <meta name="description" content="Simulated browser-only visual beauty product matching demonstration on AUVYRA." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="./css/style.css" />
+    <link rel="stylesheet" href="./css/components.css" />
+    <link rel="stylesheet" href="./css/responsive.css" />
+  </head>
+  <body data-page="visual-search">
+    <div id="site-header-mount">
+      <header class="site-header">
+        <div class="container header-inner">
+          <div class="header-left">
+            <a href="./index.html" class="brand-wordmark">AUVYRA</a>
+          </div>
+          <nav class="desktop-nav" aria-label="Primary navigation">
+            <a href="./index.html" class="nav-link">Home</a>
+            <a href="./products.html" class="nav-link">Shop</a>
+            <a href="./categories.html" class="nav-link">Categories</a>
+            <a href="./brands.html" class="nav-link">Brands</a>
+            <a href="./offers.html" class="nav-link">Offers</a>
+          </nav>
+          <div class="header-actions">
+            <a href="./search.html" class="icon-action">Search</a>
+            <a href="./login.html" class="icon-action">Account</a>
+            <a href="./wishlist.html" class="icon-action">Wishlist</a>
+            <a href="./cart.html" class="icon-action">Bag</a>
+          </div>
+        </div>
+      </header>
+    </div>
+
+    <main>
+      <section class="page-header">
+        <div class="container">
+          <nav class="breadcrumbs" aria-label="Breadcrumb">
+            <a href="./index.html">Home</a>
+            <span aria-hidden="true">/</span>
+            <span>Visual Search Demo</span>
+          </nav>
+          <h1>Visual Search (Simulated Demo)</h1>
+          <p class="muted" style="margin:0.4rem 0 0;">
+            Upload an inspiration image locally to test simulated palette-based product matching. No external AI API or image upload occurs.
+          </p>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container">
+          <div class="studio-controls" style="max-width:720px;margin:0 auto 2.5rem;">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="vs-file-input" class="form-label">Select Inspiration Image</label>
+                <input id="vs-file-input" type="file" accept="image/*" class="form-control" style="padding-top:0.55rem;" />
+              </div>
+              <div class="form-group">
+                <label for="vs-tone-focus" class="form-label">Matching Preference</label>
+                <select id="vs-tone-focus" class="form-control">
+                  <option value="auto">Auto-Detect Dominant Palette (Demo)</option>
+                  <option value="Makeup">Makeup Matches</option>
+                  <option value="Skincare">Skincare Matches</option>
+                  <option value="Haircare">Haircare Matches</option>
+                  <option value="Fragrance">Fragrance Matches</option>
+                </select>
+              </div>
+            </div>
+
+            <div id="vs-preview-wrap" style="display:none;margin-bottom:1.25rem;">
+              <img id="vs-preview-img" alt="Uploaded visual search preview" style="max-height:280px;border-radius:var(--radius-sm);border:1px solid var(--border-hairline);margin-bottom:0.75rem;" />
+              <button type="button" id="vs-remove-btn" class="btn btn-subtle btn-sm">Remove Image</button>
+            </div>
+
+            <div style="display:flex;align-items:center;gap:1rem;flex-wrap:wrap;">
+              <button type="button" id="vs-search-btn" class="btn btn-primary" disabled>Find Matching Products (Demo)</button>
+              <span id="vs-status" class="muted" style="font-size:0.875rem;">Upload a beauty product or shade reference image to begin.</span>
+            </div>
+          </div>
+
+          <div class="product-grid" id="vs-results-grid"></div>
+        </div>
+      </section>
+    </main>
+
+    <div id="site-footer-mount">
+      <footer class="site-footer">
+        <div class="container">
+          <div class="footer-grid">
+            <div>
+              <a href="./index.html" class="footer-brand">AUVYRA</a>
+              <p class="muted" style="font-size:0.875rem;">Curated skincare, quiet-luxury cosmetics, botanical haircare, and fine fragrance.</p>
+            </div>
+            <div>
+              <h2 class="footer-col-title">Shop</h2>
+              <ul class="footer-links">
+                <li><a href="./products.html">Products</a></li>
+                <li><a href="./categories.html">Categories</a></li>
+                <li><a href="./brands.html">Brands</a></li>
+                <li><a href="./offers.html">Offers</a></li>
+                <li><a href="./search.html">Search</a></li>
+              </ul>
+            </div>
+            <div>
+              <h2 class="footer-col-title">Customer Care</h2>
+              <ul class="footer-links">
+                <li><a href="./account.html">My Account</a></li>
+                <li><a href="./orders.html">My Orders</a></li>
+                <li><a href="./wishlist.html">Wishlist</a></li>
+                <li><a href="./cart.html">Shopping Bag</a></li>
+                <li><a href="./admin/index.html">Admin Demo</a></li>
+              </ul>
+            </div>
+            <div>
+              <h2 class="footer-col-title">House & Policies</h2>
+              <ul class="footer-links">
+                <li><a href="./about.html">About Us</a></li>
+                <li><a href="./contact.html">Contact Us</a></li>
+                <li><a href="./privacy-policy.html">Privacy Policy</a></li>
+                <li><a href="./terms.html">Terms and Conditions</a></li>
+                <li><a href="./return-policy.html">Return Policy</a></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </footer>
+    </div>
+    <script type="module" src="./js/pages/visual-search.js"></script>
+    <script>if(window.location.protocol==="file:"){var s=document.createElement("script");s.src="./js/offline/visual-search.js";s.async=false;document.body.appendChild(s);}</script>
+  </body>
+</html>

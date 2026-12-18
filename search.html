@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Search Results — AUVYRA</title>
+    <meta name="description" content="Search AUVYRA products by name, brand, category, or skin concern." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="./css/style.css" />
+    <link rel="stylesheet" href="./css/components.css" />
+    <link rel="stylesheet" href="./css/responsive.css" />
+  </head>
+  <body data-page="search">
+    <div id="site-header-mount">
+      <header class="site-header">
+        <div class="container header-inner">
+          <div class="header-left">
+            <a href="./index.html" class="brand-wordmark">AUVYRA</a>
+          </div>
+          <nav class="desktop-nav" aria-label="Primary navigation">
+            <a href="./index.html" class="nav-link">Home</a>
+            <a href="./products.html" class="nav-link">Shop</a>
+            <a href="./categories.html" class="nav-link">Categories</a>
+            <a href="./brands.html" class="nav-link">Brands</a>
+            <a href="./offers.html" class="nav-link">Offers</a>
+          </nav>
+          <div class="header-actions">
+            <a href="./search.html" class="icon-action">Search</a>
+            <a href="./login.html" class="icon-action">Account</a>
+            <a href="./wishlist.html" class="icon-action">Wishlist</a>
+            <a href="./cart.html" class="icon-action">Bag</a>
+          </div>
+        </div>
+      </header>
+    </div>
+
+    <main>
+      <section class="page-header">
+        <div class="container">
+          <nav class="breadcrumbs" aria-label="Breadcrumb">
+            <a href="./index.html">Home</a>
+            <span aria-hidden="true">/</span>
+            <span>Search</span>
+          </nav>
+          <h1 id="catalog-active-heading">Search the Collection</h1>
+        </div>
+      </section>
+
+      <section class="section-tight">
+        <div class="container catalog-layout">
+          <aside class="filter-sidebar" aria-label="Search filters">
+            <div class="filter-group">
+              <h2 class="filter-group-title">Category</h2>
+              <div class="filter-options" id="filter-category-list"></div>
+            </div>
+            <div class="filter-group">
+              <h2 class="filter-group-title">Brand</h2>
+              <div class="filter-options" id="filter-brand-list"></div>
+            </div>
+            <div class="filter-group">
+              <h2 class="filter-group-title">Price Range</h2>
+              <div class="filter-options" id="filter-price-list"></div>
+            </div>
+            <div class="filter-group">
+              <h2 class="filter-group-title">Refinements</h2>
+              <div style="display:flex;flex-direction:column;gap:0.65rem;">
+                <label class="checkbox-row"><input type="checkbox" id="filter-new-only" /><span>New Arrivals Only</span></label>
+                <label class="checkbox-row"><input type="checkbox" id="filter-discount-only" /><span>On Offer / Discounted</span></label>
+                <label class="checkbox-row"><input type="checkbox" id="filter-instock-only" /><span>In Stock Only</span></label>
+              </div>
+            </div>
+            <button type="button" id="clear-filters-btn" class="btn btn-subtle btn-sm btn-block">Clear All Filters</button>
+          </aside>
+
+          <div>
+            <div class="catalog-toolbar">
+              <div style="display:flex;align-items:center;gap:1rem;flex-wrap:wrap;flex:1;">
+                <form id="catalog-search-form" style="display:flex;gap:0.5rem;flex:1;max-width:380px;">
+                  <label for="catalog-search-input" class="sr-only">Search products and brands</label>
+                  <input id="catalog-search-input" type="search" class="form-control" style="min-height:40px;" placeholder="Search lipstick, serum, Aura Cosmetics..." />
+                  <button type="submit" class="btn btn-primary btn-sm">Search</button>
+                </form>
+                <span id="catalog-result-count" class="muted tabular-nums" style="font-size:0.875rem;"></span>
+              </div>
+              <div style="display:flex;align-items:center;gap:0.5rem;">
+                <label for="catalog-sort-select" class="muted" style="font-size:0.8125rem;">Sort:</label>
+                <select id="catalog-sort-select" class="form-control" style="min-height:40px;width:auto;">
+                  <option value="featured">Relevance</option>
+                  <option value="popularity">Popularity</option>
+                  <option value="rating">Top Rated</option>
+                  <option value="price-asc">Price: Low to High</option>
+                  <option value="price-desc">Price: High to Low</option>
+                  <option value="discount">Highest Discount</option>
+                </select>
+              </div>
+            </div>
+            <div class="product-grid-3" id="catalog-products-grid"></div>
+            <div class="pagination" id="catalog-pagination"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <div id="site-footer-mount">
+      <footer class="site-footer">
+        <div class="container">
+          <div class="footer-grid">
+            <div>
+              <a href="./index.html" class="footer-brand">AUVYRA</a>
+              <p class="muted" style="font-size:0.875rem;">Curated skincare, quiet-luxury cosmetics, botanical haircare, and fine fragrance.</p>
+            </div>
+            <div>
+              <h2 class="footer-col-title">Shop</h2>
+              <ul class="footer-links">
+                <li><a href="./products.html">Products</a></li>
+                <li><a href="./categories.html">Categories</a></li>
+                <li><a href="./brands.html">Brands</a></li>
+                <li><a href="./offers.html">Offers</a></li>
+                <li><a href="./search.html">Search</a></li>
+              </ul>
+            </div>
+            <div>
+              <h2 class="footer-col-title">Customer Care</h2>
+              <ul class="footer-links">
+                <li><a href="./account.html">My Account</a></li>
+                <li><a href="./orders.html">My Orders</a></li>
+                <li><a href="./wishlist.html">Wishlist</a></li>
+                <li><a href="./cart.html">Shopping Bag</a></li>
+                <li><a href="./admin/index.html">Admin Demo</a></li>
+              </ul>
+            </div>
+            <div>
+              <h2 class="footer-col-title">House & Policies</h2>
+              <ul class="footer-links">
+                <li><a href="./about.html">About Us</a></li>
+                <li><a href="./contact.html">Contact Us</a></li>
+                <li><a href="./privacy-policy.html">Privacy Policy</a></li>
+                <li><a href="./terms.html">Terms and Conditions</a></li>
+                <li><a href="./return-policy.html">Return Policy</a></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </footer>
+    </div>
+    <script type="module" src="./js/pages/search.js"></script>
+    <script>if(window.location.protocol==="file:"){var s=document.createElement("script");s.src="./js/offline/search.js";s.async=false;document.body.appendChild(s);}</script>
+  </body>
+</html>
